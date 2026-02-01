@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor Game</title>
+    <style>
+    * 
+    {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    </style>
+
+
+</head>
+<body style="background-color:rgb(16, 200, 207); margin: 0;min-height: 100vh;padding: 20px;">
+    <h1 style="font-size: large;font-family: 'Times New Roman', Times, serif;color:blue;text-align: center;">Rock Paper Scissor</h1>
+    <div id="img-con" style="display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        ">
+        <img id="rock" src="download.jpg" alt="Rock" style=" width: 100px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid rgb(255, 255, 255);"
+            >
+        <img id="paper" src="paper.jpg" alt="PAPER" style=" width: 100px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid rgb(207, 204, 204);">
+        <img id="scissor" src="download (1).jpg" alt="Sciisor" style=" width: 100px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid rgb(218, 211, 211);">
+    </div>
+    <div style="background: whitesmoke;
+            padding: 20px;
+            width: 400px;
+            margin: 0 auto 20px;
+            border: 1px solid black;">
+        <p id="dis" style="margin: 10px 0;"></p>
+        <p>SCORCE</p>
+        <div id="User">
+            <p>USER's Scorce</p>
+            <p>Scorce : <span id="resu">0</span></p>
+        </div>
+        <div id="Comp" >
+            <p>Computer's Scorce</p>
+            <p>Scorce: <span id="resc">0</span></p>
+        </div>
+    </div>
+    <button id="resf" style="display: block;
+            margin: 0 auto;
+            padding: 10px 30px;
+            background: lightblue;
+            border: 1px solid black;
+            cursor: pointer;">Result</button>    
+</body>
+<script>
+    let al=document.querySelectorAll('#img-con img');
+    let userc,compc;
+    let uses=0,comps=0;
+    function computerChoice()
+    {
+        let arr=['rock','paper','scissor'];
+        let i=Math.floor(Math.random()*3);
+        compc=arr[i];
+        return compc;
+
+    }
+    function game(userc){
+        compc=computerChoice();
+        if(compc==userc)
+        {
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            document.getElementById('resf').innerHTML="DRAW";
+
+
+        }
+        else if(compc=="rock"&& userc=="paper")
+        {
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            document.getElementById('resf').innerHTML="USER WINS";
+            uses++;
+
+        }
+        else if(compc=="rock"&& userc=="scissor")
+        {
+            document.getElementById('resf').innerHTML="COMPUTER WINS";
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            comps++;
+
+        }
+        else if(compc=="paper"&& userc=="scissor")
+        {
+            document.getElementById('resf').innerHTML="USER WINS";
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            uses++;
+
+        }
+        else if(compc=="paper"&& userc=="rock")
+        {
+            document.getElementById('resf').innerHTML="COMPUTER WINS";
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            comps++;
+
+        }
+        else if(compc=="scissor"&& userc=="rock")
+        {
+            document.getElementById('resf').innerHTML="USER WINS";
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            uses++;
+
+        }
+        else if(compc=="scissor"&& userc=="paper")
+        {
+            document.getElementById('resf').innerHTML="COMPUTER WINS";
+            document.getElementById('dis').innerHTML=`Computer choose ${compc}, You choose ${userc}`;
+            comps++;
+
+        }
+
+        document.getElementById('resu').innerHTML=uses;
+        document.getElementById('resc').innerHTML=comps;
+
+
+    }
+    al.forEach((img)=>{img.addEventListener('click',()=>{ 
+         userc=img.id;
+         game(userc);
+    })
+
+          
+    })
+
+    
+</script>
+</html>
